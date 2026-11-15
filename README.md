@@ -16,3 +16,37 @@ This README documents the engineering decisions behind the implementation, inclu
 ### Minimum SDK
 
 The app targets **minSdk 26 (Android 8.0)**. It covers the vast majority of active devices while allowing the implementation to rely on API 26 features, including notification channels required for the background playback notification, without additional compatibility work on older Android versions.
+
+## Architecture
+
+### Packages shaped as future modules
+
+The app is a **single Gradle module**, but its packages are organized around the modules it could be split into as it grows. Each package has a single responsibility and defined dependency boundaries, making future extraction mostly a matter of moving files.
+
+| Package (future module) | Responsibility                                        | May depend on                                 |
+|-------------------------|-------------------------------------------------------|-----------------------------------------------|
+| `app`                   | Application, activity, navigation, splash, DI wiring  | everything                                    |
+| `feature.library`       | Songs (search and recently played) and Album screens  | `core.domain`, `core.playback`, `core.design` |
+| `feature.player`        | Player screen                                         | `core.domain`, `core.playback`, `core.design` |
+| `core.domain`           | Models, repository contracts, use cases (pure Kotlin) | nothing                                       |
+| `core.data`             | Repository implementations, network and database      | `core.domain`                                 |
+| `core.playback`         | Playback engine and background service                | `core.domain`                                 |
+| `core.design`           | Theme and shared UI components                        | nothing                                       |
+
+Features never depend on `core.data` or on each other; navigation between features goes through `app`.
+
+Separate Gradle modules weren't introduced because, at this size, they would add configuration and boilerplate without meaningful benefits in build time or team ownership. The trade-off is that `internal` visibility cannot enforce package boundaries within a single module, so they're maintained by convention. DI bindings also live in app; with separate modules, each would expose its own DI component for `app` to assemble.
+
+### Domain layer
+
+The domain is pure Kotlin, with one exception: `androidx.paging:paging-common`. It has no Android dependencies, and exposing `PagingData` through repository contracts lets the UI use Paging's built-in loading, prefetching and load states without reimplementing pagination.
+
+Errors are modeled as a sealed `DataError` (`Network`, `Server`, `Unknown`) that **extends `Exception`**. This allows the same type to work with both `Result.failure` and Paging's `LoadState.Error`, giving higher layers one exhaustive `when` to handle errors from either paged lists or single requests.
+
+Most use cases currently delegate to a repository. They keep ViewModels dependent on application actions rather than repository contracts, while providing a natural place for business rules as the app grows.
+
+### Database as the source of truth
+
+Cached data is exposed through a `Flow` backed by Room, with a separate suspend function to trigger network refreshes. The database is the **single source of truth**: the UI observes local data, and network responses update the database.
+
+This keeps cached content available offline and separates refresh failures from data observation. A failed refresh returns a Result, while existing data remains available. For albums, the flow emits only after the album is cached, avoiding nullable values just to represent missing data.
