@@ -50,3 +50,17 @@ Most use cases currently delegate to a repository. They keep ViewModels dependen
 Cached data is exposed through a `Flow` backed by Room, with a separate suspend function to trigger network refreshes. The database is the **single source of truth**: the UI observes local data, and network responses update the database.
 
 This keeps cached content available offline and separates refresh failures from data observation. A failed refresh returns a Result, while existing data remains available. For albums, the flow emits only after the album is cached, avoiding nullable values just to represent missing data.
+
+## Data layer
+
+### Replaceable network layer
+
+The API is accessed only through a remote data source interface, with Retrofit confined to its implementation. The DTOs it returns are plain serializable classes, not tied to Retrofit, so switching the HTTP client (e.g. to Ktor) only means writing a new data source implementation and changing its DI binding. To support this, the repository is the one that maps DTOs to domain models: data sources don't depend on the domain, and no intermediate models are needed between layers.
+
+### Network errors
+
+Network failures are converted into `DataError` inside the remote data source, so repositories never deal with exceptions from a specific HTTP client.
+
+### Emulated pagination offset
+
+The iTunes API **ignores the `offset` parameter** and always returns results from the start. To still page through results, the remote data source requests `offset + limit` results and drops the first `offset`, so the rest of the app pages normally. The trade-offs are that each page re-downloads the previous ones, and that a search is limited to the API's maximum of **200 results**.
