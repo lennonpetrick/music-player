@@ -1,0 +1,46 @@
+package com.lennonpetrick.musicplayer.core.data.local.room
+
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.lennonpetrick.musicplayer.core.data.local.model.AlbumWithTracks
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
+import org.junit.After
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+
+@RunWith(AndroidJUnit4::class)
+internal class AlbumDaoTest {
+
+    private lateinit var database: MusicDatabase
+    private lateinit var sut: AlbumDao
+
+    @Before
+    fun setUp() {
+        database = inMemoryMusicDatabase()
+        sut = database.albumDao()
+    }
+
+    @After
+    fun tearDown() {
+        database.close()
+    }
+
+    @Test
+    fun whenObservingAnAlbumThatIsNotCached_thenItEmitsNull() = runTest {
+        assertNull(sut.observeAlbum(10L).first())
+    }
+
+    @Test
+    fun whenSavingAnAlbum_thenItIsObservedWithItsTracks() = runTest {
+        val album = anAlbumEntity(id = 10L)
+        val tracks = listOf(aSongEntity(id = 1L, albumId = 10L), aSongEntity(id = 2L, albumId = 10L))
+        val expected = AlbumWithTracks(album = album, tracks = tracks)
+
+        sut.saveAlbum(album, tracks)
+
+        assertEquals(expected = expected, actual = sut.observeAlbum(10L).first())
+    }
+}

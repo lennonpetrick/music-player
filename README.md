@@ -64,3 +64,17 @@ Network failures are converted into `DataError` inside the remote data source, s
 ### Emulated pagination offset
 
 The iTunes API **ignores the `offset` parameter** and always returns results from the start. To still page through results, the remote data source requests `offset + limit` results and drops the first `offset`, so the rest of the app pages normally. The trade-offs are that each page re-downloads the previous ones, and that a search is limited to the API's maximum of **200 results**.
+
+### Local cache
+
+Each song is stored once and referenced by search results, albums and recently played. Songs are saved with an upsert that updates existing rows in place, so refreshing a search never removes a song from recently played or from a cached album. The cache is bounded: only the 20 most recently used searches and the 30 most recently played songs are kept, and songs no longer referenced by any of them are deleted.
+
+DAOs are split by feature (search, album, recently played). The ones that save songs inherit the song operations from a shared base DAO, so each keeps its writes in a single transaction without the data source coordinating transactions across DAOs.
+
+### Raw artwork URL
+
+The raw artwork URL is stored as received, and the image size is chosen only when it's displayed, so sizes can change without a database migration.
+
+## Testing
+
+Database behavior is mostly in SQL (ordering, duplicate handling, cache limits and cleanup), so it's tested with instrumented tests against a real in-memory Room database: unit tests with mocked DAOs wouldn't execute any of it. These tests use camelCase names instead of the backtick sentences used in unit tests, because they're compiled for the app's minSdk (26), and Android only allows spaces in method names from API 30. 

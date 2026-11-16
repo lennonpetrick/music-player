@@ -1,5 +1,7 @@
 package com.lennonpetrick.musicplayer.app.di
 
+import com.lennonpetrick.musicplayer.core.data.local.MusicLocalDataSource
+import com.lennonpetrick.musicplayer.core.data.local.room.RoomMusicLocalDataSource
 import com.lennonpetrick.musicplayer.core.data.remote.MusicRemoteDataSource
 import com.lennonpetrick.musicplayer.core.data.remote.retrofit.RetrofitMusicRemoteDataSource
 import dagger.Binds
@@ -15,4 +17,8 @@ internal interface DataSourceModule {
     @Binds
     @Singleton
     fun bindMusicRemoteDataSource(impl: RetrofitMusicRemoteDataSource): MusicRemoteDataSource
+
+    @Binds
+    @Singleton
+    fun bindMusicLocalDataSource(impl: RoomMusicLocalDataSource): MusicLocalDataSource
 }
