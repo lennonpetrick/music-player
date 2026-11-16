@@ -7,7 +7,6 @@ import com.lennonpetrick.musicplayer.core.data.local.model.AlbumWithTracks
 import com.lennonpetrick.musicplayer.core.data.local.model.SearchRemoteKeyEntity
 import com.lennonpetrick.musicplayer.core.data.local.model.SongEntity
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.filterNotNull
 import java.time.Clock
 import javax.inject.Inject
 
@@ -44,7 +43,7 @@ internal class RoomMusicLocalDataSource @Inject constructor(
     }
 
     override fun observeAlbum(albumId: Long): Flow<AlbumWithTracks> =
-        albumDao.observeAlbum(albumId).filterNotNull()
+        albumDao.observeAlbum(albumId)
 
     override suspend fun saveAlbum(album: AlbumEntity, tracks: List<SongEntity>) {
         albumDao.saveAlbum(album, tracks)

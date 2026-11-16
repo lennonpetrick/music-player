@@ -1,7 +1,6 @@
 package com.lennonpetrick.musicplayer.core.data.local.room
 
 import app.cash.turbine.test
-import com.lennonpetrick.musicplayer.core.data.local.model.AlbumWithTracks
 import com.lennonpetrick.musicplayer.core.data.local.model.SongEntity
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -66,18 +65,6 @@ internal class RoomMusicLocalDataSourceTest {
                 nextOffset = null,
                 updatedAt = now,
             )
-        }
-    }
-
-    @Test
-    fun `When observing an album then it emits only once the album is cached`() = runTest {
-        val album = mockk<AlbumWithTracks>()
-
-        every { albumDao.observeAlbum(10L) } returns flowOf(null, album)
-
-        sut.observeAlbum(10L).test {
-            assertEquals(expected = album, actual = awaitItem())
-            awaitComplete()
         }
     }
 

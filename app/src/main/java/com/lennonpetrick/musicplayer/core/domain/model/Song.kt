@@ -6,6 +6,6 @@ internal data class Song(
     val artistName: String,
     val albumId: Long,
     val albumTitle: String,
-    val artwork: Artwork,
+    val artwork: Artwork?,
     val previewUrl: String,
 )

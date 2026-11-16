@@ -34,6 +34,8 @@ internal fun aSongEntity(
     id: Long,
     title: String = "Song $id",
     albumId: Long = 10L,
+    discNumber: Int = 1,
+    trackNumber: Int = id.toInt(),
 ): SongEntity = SongEntity(
     id = id,
     title = title,
@@ -42,8 +44,8 @@ internal fun aSongEntity(
     albumTitle = "Album $albumId",
     artworkUrl = "https://example.com/$id/100x100bb.jpg",
     previewUrl = "https://example.com/$id.m4a",
-    discNumber = 1,
-    trackNumber = id.toInt(),
+    discNumber = discNumber,
+    trackNumber = trackNumber,
 )
 
 internal fun anAlbumEntity(id: Long): AlbumEntity = AlbumEntity(

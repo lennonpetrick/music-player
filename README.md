@@ -71,9 +71,13 @@ Each song is stored once and referenced by search results, albums and recently p
 
 DAOs are split by feature (search, album, recently played). The ones that save songs inherit the song operations from a shared base DAO, so each keeps its writes in a single transaction without the data source coordinating transactions across DAOs.
 
+### Search pagination
+
+Search results are paged with Paging's `RemoteMediator`: the UI pages through the cached results while the mediator loads pages from the network into the database. Every search shows its cached results immediately and refreshes them in the background, so results are available offline and still stay up to date. Queries are cached case-insensitively, since the API ignores case. The next page's offset is based on the size of the API response before non-song results are filtered out, so it stays aligned with the API's position.
+
 ### Raw artwork URL
 
-The raw artwork URL is stored as received, and the image size is chosen only when it's displayed, so sizes can change without a database migration.
+The raw artwork URL is stored as received. When mapped to the domain, it becomes a URL template with size placeholders, so the size is only chosen where the artwork is displayed. Sizes can change without a database migration, and only the data layer knows how the API encodes sizes in its URLs.
 
 ## Testing
 
