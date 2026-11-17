@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The system splash draws an icon without background like an adaptive icon foreground: its 108dp canvas is
+     shown at 192dp, a 1.78x scale. A 56.25dp note is therefore shown at 100dp, the same size as on the Compose
+     splash, so the hand-off between them isn't visible. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="108dp"
+        android:height="108dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+    <item
+        android:width="56.25dp"
+        android:height="56.25dp"
+        android:drawable="@drawable/img_music_note"
+        android:gravity="center" />
+</layer-list>

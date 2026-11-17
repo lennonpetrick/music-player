@@ -104,6 +104,16 @@ Played previews are kept in a 100 MB disk cache that evicts the least recently u
 
 The playback position is exposed as a separate flow from the playback state. It ticks only while playing, so screens that only need the current song aren't updated several times per second. iTunes only provides 30-second previews, so every track is 30 seconds long.
 
+## Navigation
+
+### Navigation ownership
+
+Navigation uses Navigation 3. Each feature exposes its screens as entries that receive plain navigation callbacks. The `app` package owns the back stack and connects callbacks to routes, keeping features independent while allowing navigation between them. The back stack is saved across configuration changes and process death.
+
+### Splash in two stages (gradient trade-off)
+
+Android 12+ system splash screens only support a solid background and an icon, so they can't reproduce the design's gradient. Rather than introducing a separate splash Activity, the system splash uses the gradient's center color and the same icon size and position as the Compose splash that follows. The Compose screen then fades in the gradient, making the transition look like a single splash. No artificial delay is added, and the splash is removed from the back stack so pressing Back from Home exits the app.
+
 ## Design system
 
 ### Design tokens copied from Figma
