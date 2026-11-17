@@ -104,6 +104,14 @@ Played previews are kept in a 100 MB disk cache that evicts the least recently u
 
 The playback position is exposed as a separate flow from the playback state. It ticks only while playing, so screens that only need the current song aren't updated several times per second. iTunes only provides 30-second previews, so every track is 30 seconds long.
 
+## Design system
+
+### Design tokens copied from Figma
+
+Colors, typography and spacing are defined as design tokens in MusicPlayerTheme, following the names used in Figma. Material 3 provides the underlying components, while custom tokens and vector drawables keep their appearance aligned with the design.
+
+The Figma design uses Articulat CF. Figtree was chosen as a free alternative with similar proportions, avoiding the need for a separate app font license.
+
 ## Testing
 
 Database behavior is mostly in SQL (ordering, duplicate handling, cache limits and cleanup), so it's tested with instrumented tests against a real in-memory Room database: unit tests with mocked DAOs wouldn't execute any of it. These tests use camelCase names instead of the backtick sentences used in unit tests, because they're compiled for the app's minSdk (26), and Android only allows spaces in method names from API 30. 

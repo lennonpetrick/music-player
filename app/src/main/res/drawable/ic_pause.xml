@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma: Pause -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M6.66667,2.70833C7.47208,2.70833 8.125,3.36125 8.125,4.16667L8.125,15.8333C8.125,16.6387 7.47208,17.2917 6.66667,17.2917C5.86125,17.2917 5.20833,16.6387 5.20833,15.8333L5.20833,4.16667C5.20833,3.36125 5.86125,2.70833 6.66667,2.70833Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M13.3333,2.70833C14.1387,2.70833 14.7917,3.36125 14.7917,4.16667V15.8333C14.7917,16.6387 14.1387,17.2917 13.3333,17.2917C12.5279,17.2917 11.875,16.6387 11.875,15.8333L11.875,4.16667C11.875,3.36125 12.5279,2.70833 13.3333,2.70833Z" />
+</vector>
