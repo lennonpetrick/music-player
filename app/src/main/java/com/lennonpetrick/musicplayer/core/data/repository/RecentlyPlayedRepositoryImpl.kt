@@ -16,7 +16,7 @@ internal class RecentlyPlayedRepositoryImpl @Inject constructor(
     override fun observeRecentlyPlayed(): Flow<List<Song>> =
         localDataSource.observeRecentlyPlayed().map { songs -> songs.map(songMapper::toDomain) }
 
-    override suspend fun recordPlayed(song: Song) {
-        localDataSource.recordPlayed(song.id)
+    override suspend fun recordPlayed(songId: Long) {
+        localDataSource.recordPlayed(songId)
     }
 }

@@ -8,6 +8,6 @@ internal interface RecentlyPlayedRepository {
     /** Recently played songs, most recent first. */
     fun observeRecentlyPlayed(): Flow<List<Song>>
 
-    /** Marks [song] as the most recently played. */
-    suspend fun recordPlayed(song: Song)
+    /** Marks the song with [songId] as the most recently played. */
+    suspend fun recordPlayed(songId: Long)
 }

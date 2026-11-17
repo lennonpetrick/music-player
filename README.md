@@ -88,6 +88,10 @@ Playback runs in a `MediaSessionService`, not in a ViewModel, so it keeps playin
 ### PlaybackItem model
 The `PlaybackItem` model is the mid-model used to separate feature modules from the `core.playback` module. Features map songs to playback items, so they never depend on Media3, and playback doesn't depend on the domain. To show the current song, features look it up by its ID, keeping the database as the single source of truth for song data.
 
+### Recently played
+
+Recent songs are recorded by an app-wide recorder that watches the current item in playback. This way a song is recorded however it became current: a tap, the notification controls, or the queue moving on by itself. It's recorded as soon as it becomes current. Recording errors are not propagated and don't stop later songs from being recorded.
+
 ### Replaceable player engine
 
 The service doesn't build ExoPlayer itself: it asks a `PlayerFactory` for a Media3 `Player`, so ExoPlayer-specific setup (caching, audio focus, pausing when headphones are unplugged) stays in one class. Since it's a factory, each time the service is created it gets a new player, and releases it when destroyed, making service to own the player's lifecycle.

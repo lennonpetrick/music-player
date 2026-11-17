@@ -37,12 +37,10 @@ internal class RecentlyPlayedRepositoryImplTest {
     }
 
     @Test
-    fun `When recording a played song then it is recorded by its id`() = runTest {
-        val song = mockk<Song> { every { id } returns 1L }
-
+    fun `When recording a played song then it is recorded in the local data source`() = runTest {
         coEvery { localDataSource.recordPlayed(1L) } just runs
 
-        sut.recordPlayed(song)
+        sut.recordPlayed(songId = 1L)
 
         coVerify(exactly = 1) { localDataSource.recordPlayed(1L) }
     }
