@@ -30,7 +30,7 @@ The app is a **single Gradle module**, but its packages are organized around the
 | `feature.player`        | Player screen                                         | `core.domain`, `core.playback`, `core.design` |
 | `core.domain`           | Models, repository contracts, use cases (pure Kotlin) | nothing                                       |
 | `core.data`             | Repository implementations, network and database      | `core.domain`                                 |
-| `core.playback`         | Playback engine and background service                | `core.domain`                                 |
+| `core.playback`         | Playback engine and background service                | nothing                                       |
 | `core.design`           | Theme and shared UI components                        | nothing                                       |
 
 Features never depend on `core.data` or on each other; navigation between features goes through `app`.
@@ -78,6 +78,27 @@ Search results are paged with Paging's `RemoteMediator`: the UI pages through th
 ### Raw artwork URL
 
 The raw artwork URL is stored as received. When mapped to the domain, it becomes a URL template with size placeholders, so the size is only chosen where the artwork is displayed. Sizes can change without a database migration, and only the data layer knows how the API encodes sizes in its URLs.
+
+## Playback
+
+### Background playback
+
+Playback runs in a `MediaSessionService`, not in a ViewModel, so it keeps playing when the app goes to the background and gets the system media notification, lock-screen and headset controls from the media session. The app talks to the service through a `MediaController`, hidden behind a `PlaybackController` interface.
+
+### PlaybackItem model
+The `PlaybackItem` model is the mid-model used to separate feature modules from the `core.playback` module. Features map songs to playback items, so they never depend on Media3, and playback doesn't depend on the domain. To show the current song, features look it up by its ID, keeping the database as the single source of truth for song data.
+
+### Replaceable player engine
+
+The service doesn't build ExoPlayer itself: it asks a `PlayerFactory` for a Media3 `Player`, so ExoPlayer-specific setup (caching, audio focus, pausing when headphones are unplugged) stays in one class. Since it's a factory, each time the service is created it gets a new player, and releases it when destroyed, making service to own the player's lifecycle.
+
+### Offline previews
+
+Played previews are kept in a 100 MB disk cache that evicts the least recently used ones, so songs played before keep working offline. A preview that isn't cached fails while offline and is emitted as a one-off error event.
+
+### Progress
+
+The playback position is exposed as a separate flow from the playback state. It ticks only while playing, so screens that only need the current song aren't updated several times per second. iTunes only provides 30-second previews, so every track is 30 seconds long.
 
 ## Testing
 
