@@ -24,6 +24,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -46,7 +48,7 @@ internal fun ActionSheet(
         onDismissRequest = onDismiss,
         modifier = modifier,
         shape = sheetShape(),
-        containerColor = MusicPlayerTheme.colors.backgroundAlpha01,
+        containerColor = sheetColor(),
         contentColor = MusicPlayerTheme.colors.text03,
         dragHandle = { Grabber() },
     ) {
@@ -129,6 +131,16 @@ private fun Grabber() {
     }
 }
 
+/**
+ * The design blurs the content behind the translucent sheet, but window-based sheets can't blur
+ * background content on Android versions before Android 12.
+ * Instead, the sheet is displayed over a black background, producing the same solid gray
+ * appearance without showing the underlying content.
+ */
+@Composable
+private fun sheetColor(): Color = MusicPlayerTheme.colors.backgroundAlpha01
+    .compositeOver(MusicPlayerTheme.colors.background00)
+
 /** The sheet only rounds its top corners. */
 @Composable
 private fun sheetShape() = MusicPlayerTheme.shapes.large.copy(
@@ -142,7 +154,7 @@ private fun ActionSheetContentPreview() {
     MusicPlayerTheme {
         Surface(
             shape = sheetShape(),
-            color = MusicPlayerTheme.colors.backgroundAlpha01,
+            color = sheetColor(),
         ) {
             Column {
                 Grabber()

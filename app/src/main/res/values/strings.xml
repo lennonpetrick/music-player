@@ -3,4 +3,18 @@
 
     <!-- core.design -->
     <string name="design_back">Back</string>
+
+    <!-- feature.library -->
+    <string name="library_more_options">More options for %1$s</string>
+    <string name="library_view_album">View album</string>
+    <string name="library_retry">Retry</string>
+    <string name="library_home_title">Songs</string>
+    <string name="library_search">Search</string>
+    <string name="library_recently_played_empty">Search for a song to start listening.\nWhat you play will show up here.</string>
+    <string name="library_search_no_results">No songs found for this search.</string>
+    <string name="library_search_offline">You\'re offline. Connect to the internet to search for songs.</string>
+    <string name="library_search_error">Something went wrong while searching.</string>
+    <string name="library_search_offline_notice">You\'re offline, showing saved results</string>
+    <string name="library_search_error_notice">Couldn\'t update the results</string>
+    <string name="library_search_load_more_error">Couldn\'t load more songs</string>
 </resources>

@@ -104,6 +104,26 @@ Played previews are kept in a 100 MB disk cache that evicts the least recently u
 
 The playback position is exposed as a separate flow from the playback state. It ticks only while playing, so screens that only need the current song aren't updated several times per second. iTunes only provides 30-second previews, so every track is 30 seconds long.
 
+## Home
+
+### Search state and results
+
+The screen state holds whether search is open, whether results are displayed, and the recently played songs. Search results use a separate `PagingData` flow, allowing the UI to consume them directly through `LazyPagingItems` without copying paginated data into the screen state.
+
+The ViewModel controls when search results replace recently played songs. When the query is empty, the flow emits an empty `PagingData`, preventing results from a previous query from briefly appearing.
+
+### Search behavior
+
+Searches are triggered after typing pauses for 300 ms, avoiding a request on every keystroke. Clearing the query takes effect immediately, restoring recently played songs without waiting for the debounce. The query and search visibility are stored in `SavedStateHandle`, so they survive process death.
+
+Selecting a song starts playback and opens the Player.
+
+### Offline and error handling
+
+Cached results remain visible when a refresh fails. The UI shows a snackbar for refresh errors, with an offline message or a Retry action depending on the error. If no cached results are available, it shows a full-screen error with a Retry action. Errors loading the next page appear as a retry row at the end of the list.
+
+A small mapper translates Paging load states into these UI states, keeping the logic out of composables and making it easier to unit test. Since the design doesn't include these states, they're built using the existing design tokens.
+
 ## Navigation
 
 ### Navigation ownership
