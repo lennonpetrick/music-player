@@ -188,8 +188,24 @@ Screen titles, song titles and album titles are marked as headings, allowing scr
 
 Buttons have a minimum 48dp touch target, even when the visible design is smaller, such as the More button in song rows. The surrounding spacing is adjusted to accommodate the larger target without changing the overall layout.
 
+The bottom sheet grabber is the exception. Material makes it a dismiss button, so it needs a screen reader label, but its visible height stays at the design's 14dp. Compose expands the touch target of small clickable elements to 48dp, so the accessibility tests exclude only this specific result rather than changing the design.
+
 Headers use a minimum height rather than a fixed one, allowing them to grow with larger system font sizes instead of clipping their titles.
 
 ## Testing
 
-Database behavior is mostly in SQL (ordering, duplicate handling, cache limits and cleanup), so it's tested with instrumented tests against a real in-memory Room database: unit tests with mocked DAOs wouldn't execute any of it. These tests use camelCase names instead of the backtick sentences used in unit tests, because they're compiled for the app's minSdk (26), and Android only allows spaces in method names from API 30. 
+### Database tests
+
+Most database behavior lives in SQL, including ordering, duplicate handling, cache limits and cleanup. These are tested with instrumented tests against a real in-memory Room database, since mocking DAOs wouldn't execute the SQL.
+
+These tests use camelCase method names instead of the backtick names used in unit tests. They're compiled for the app's minSdk (26), and Android only supports spaces in method names from API 30.
+
+### UI tests
+
+UI tests render each screen with a fixed state and verify what it displays and which actions it sends, without involving its ViewModel. Since ViewModels are already covered by unit tests, UI tests focus on behavior specific to the UI, such as snackbars, bottom sheets and retrying failed Paging requests.
+
+The trade-off is that the integration between screens, ViewModels and navigation isn't tested end to end. Doing so would require Hilt test components and fake network and playback layers.
+
+### Accessibility checks
+
+UI tests also run Google's Accessibility Test Framework on every interaction, catching issues such as missing labels and undersized touch targets without requiring individual assertions for each one.

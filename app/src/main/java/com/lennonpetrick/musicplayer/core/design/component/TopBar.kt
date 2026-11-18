@@ -2,6 +2,7 @@ package com.lennonpetrick.musicplayer.core.design.component
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -48,16 +49,21 @@ internal fun TopBar(
                 contentDescription = stringResource(R.string.design_back),
             )
         }
-        Text(
-            text = title,
-            modifier = Modifier
-                .weight(1f)
-                .padding(start = 3.dp)
-                .semantics { heading() },
-            style = MusicPlayerTheme.typography.display18,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+        // Without a title, e.g. while the album loads, there's nothing for screen readers to read.
+        if (title.isNotEmpty()) {
+            Text(
+                text = title,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = 3.dp)
+                    .semantics { heading() },
+                style = MusicPlayerTheme.typography.display18,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        } else {
+            Spacer(modifier = Modifier.weight(1f))
+        }
         actions()
     }
 }

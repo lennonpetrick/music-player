@@ -95,8 +95,9 @@ internal fun PlayerScreen(
     )
 }
 
+/** The screen for a given state, apart from the ViewModel so it can be previewed and UI tested. */
 @Composable
-private fun PlayerContent(
+internal fun PlayerContent(
     uiState: PlayerUiState,
     progress: () -> PlayerProgressUi,
     snackbarHostState: SnackbarHostState,

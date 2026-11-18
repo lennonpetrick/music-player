@@ -99,6 +99,7 @@ dependencies {
 
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4.accessibility)
     androidTestImplementation(libs.androidx.test.junit)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.kotlin.test)
@@ -106,4 +107,10 @@ dependencies {
     androidTestImplementation(libs.turbine)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+}
+
+// The accessibility checks bring a newer fragment through Material Components, which it's not used.
+// It's excluded from the instrumented tests, so they run with the app's own fragment version.
+configurations.matching { configuration -> configuration.name.contains("AndroidTest") }.configureEach {
+    exclude(group = "androidx.fragment")
 }

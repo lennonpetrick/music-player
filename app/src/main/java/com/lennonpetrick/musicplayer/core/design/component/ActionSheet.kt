@@ -27,10 +27,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.lennonpetrick.musicplayer.R
 import com.lennonpetrick.musicplayer.core.design.icon.MusicPlayerIcons
 import com.lennonpetrick.musicplayer.core.design.theme.MusicPlayerTheme
 
@@ -117,10 +121,13 @@ private fun ActionSheetContent(
 
 @Composable
 private fun Grabber() {
+    val description = stringResource(R.string.design_drag_handle)
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(14.dp),
+            .height(14.dp)
+            //Material makes the drag handle a button to dismiss the sheet, so it's labeled for screen readers.
+            .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
         Box(

@@ -3,6 +3,7 @@
 
     <!-- core.design -->
     <string name="design_back">Back</string>
+    <string name="design_drag_handle">Drag handle</string>
 
     <!-- feature.library -->
     <string name="library_more_options">More options for %1$s</string>

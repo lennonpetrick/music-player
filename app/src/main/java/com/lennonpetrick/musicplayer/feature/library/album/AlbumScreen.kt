@@ -74,8 +74,9 @@ internal fun AlbumScreen(
     AlbumContent(uiState = uiState, onAction = viewModel::onAction, onBack = onBack)
 }
 
+/** The screen for a given state, apart from the ViewModel so it can be previewed and UI tested. */
 @Composable
-private fun AlbumContent(
+internal fun AlbumContent(
     uiState: AlbumUiState,
     onAction: (AlbumUiAction) -> Unit,
     onBack: () -> Unit,

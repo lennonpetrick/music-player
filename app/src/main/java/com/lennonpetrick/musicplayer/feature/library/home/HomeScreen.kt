@@ -101,8 +101,9 @@ internal fun HomeScreen(
     )
 }
 
+/** The screen for a given state, apart from the ViewModel so it can be previewed and UI tested. */
 @Composable
-private fun HomeContent(
+internal fun HomeContent(
     uiState: HomeUiState,
     searchResults: LazyPagingItems<SongUi>,
     queryState: TextFieldState,
