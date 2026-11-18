@@ -102,15 +102,9 @@ internal class HomeViewModel @Inject constructor(
     fun onAction(action: HomeUiAction) {
         when (action) {
             is HomeUiAction.OpenSearch -> savedStateHandle[KEY_SEARCH_OPEN] = true
-            is HomeUiAction.CloseSearch -> closeSearch()
             is HomeUiAction.QueryChanged -> savedStateHandle[KEY_QUERY] = action.query
             is HomeUiAction.SongClicked -> play(action.song)
         }
-    }
-
-    private fun closeSearch() {
-        savedStateHandle[KEY_SEARCH_OPEN] = false
-        savedStateHandle[KEY_QUERY] = ""
     }
 
     private fun play(song: SongUi) {

@@ -133,31 +133,6 @@ internal class HomeViewModelTest {
     }
 
     @Test
-    fun `When closing search then the query is cleared and recently played songs show again`() =
-        runTest(mainDispatcherExtension.dispatcher) {
-            val sut = createSut()
-
-            sut.uiState.test {
-                skipItems(1)
-                sut.onAction(HomeUiAction.OpenSearch)
-                sut.onAction(HomeUiAction.QueryChanged("beatles"))
-                advanceTimeBy(301.milliseconds)
-                assertEquals(
-                    expected = HomeUiState(
-                        isSearchOpen = true,
-                        showsSearchResults = true,
-                        recentlyPlayed = NoRecents,
-                    ),
-                    actual = expectMostRecentItem(),
-                )
-
-                sut.onAction(HomeUiAction.CloseSearch)
-
-                assertEquals(expected = HomeUiState(recentlyPlayed = NoRecents), actual = expectMostRecentItem())
-            }
-        }
-
-    @Test
     fun `When the app is restored with a query then its results show without waiting`() =
         runTest(mainDispatcherExtension.dispatcher) {
             val savedStateHandle = SavedStateHandle(mapOf("searchOpen" to true, "query" to "beatles"))

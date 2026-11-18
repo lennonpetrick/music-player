@@ -1,6 +1,7 @@
 package com.lennonpetrick.musicplayer.core.playback.service
 
 import android.app.PendingIntent
+import android.content.Intent
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import com.lennonpetrick.musicplayer.core.playback.player.PlayerFactory
@@ -23,6 +24,19 @@ internal class PlaybackService : MediaSessionService() {
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = mediaSession
+
+    /**
+     * Stops playback when the app is removed from recents. Media3's default keeps
+     * a playing song going, leaving its notification behind without the app.
+     * The queue is cleared too, so the notification is removed.
+     */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        mediaSession?.player?.run {
+            stop()
+            clearMediaItems()
+        }
+        stopSelf()
+    }
 
     override fun onDestroy() {
         mediaSession?.run {

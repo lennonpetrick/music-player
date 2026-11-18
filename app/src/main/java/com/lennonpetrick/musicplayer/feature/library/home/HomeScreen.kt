@@ -1,6 +1,5 @@
 package com.lennonpetrick.musicplayer.feature.library.home
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
@@ -17,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -113,12 +111,6 @@ internal fun HomeContent(
     val snackbarHostState = remember { SnackbarHostState() }
     val focusRequester = remember { FocusRequester() }
     var optionsSong by remember { mutableStateOf<SongUi?>(null) }
-
-    val closeSearch = {
-        queryState.clearText()
-        onAction(HomeUiAction.CloseSearch)
-    }
-    BackHandler(enabled = uiState.isSearchOpen, onBack = closeSearch)
     // Search keeps the focus while it's open, also when coming back to Home from another screen.
     LaunchedEffect(uiState.isSearchOpen) {
         if (uiState.isSearchOpen) focusRequester.requestFocus()

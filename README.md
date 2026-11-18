@@ -85,6 +85,8 @@ The raw artwork URL is stored as received. When mapped to the domain, it becomes
 
 Playback runs in a `MediaSessionService`, not in a ViewModel, so it keeps playing when the app goes to the background and gets the system media notification, lock-screen and headset controls from the media session. The app talks to the service through a `MediaController`, hidden behind a `PlaybackController` interface.
 
+Removing the app from Recents stops playback and clears the queue. Media3's default behavior is to keep playback running even after the app is dismissed, but this implementation treats dismissal as an explicit request to stop listening.
+
 ### PlaybackItem model
 The `PlaybackItem` model is the mid-model used to separate feature modules from the `core.playback` module. Features map songs to playback items, so they never depend on Media3, and playback doesn't depend on the domain. To show the current song, features look it up by its ID, keeping the database as the single source of truth for song data.
 
