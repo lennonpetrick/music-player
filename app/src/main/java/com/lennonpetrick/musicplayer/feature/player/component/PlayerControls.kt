@@ -19,8 +19,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -83,11 +85,15 @@ private fun PlayPauseButton(
     onClick: () -> Unit,
 ) {
     val description = stringResource(if (isPlaying) R.string.player_pause else R.string.player_play)
+    val bufferingState = stringResource(R.string.player_buffering)
     IconButton(
         onClick = onClick,
         modifier = Modifier
             .size(72.dp)
-            .semantics { contentDescription = description },
+            .semantics {
+                contentDescription = description
+                if (isBuffering) stateDescription = bufferingState
+            },
         colors = IconButtonDefaults.iconButtonColors(
             containerColor = MusicPlayerTheme.colors.white20A,
             contentColor = MusicPlayerTheme.colors.white,
@@ -131,10 +137,14 @@ private fun ControlButton(
     }
 }
 
-/** Gray while off and white while on, with a small "1" when repeating the current song. */
+/**
+ * Gray while off and white while on, with a small "1" when repeating the current song.
+ * Screen readers read its label and mode apart, e.g. "Repeat, off".
+ */
 @Composable
 private fun RepeatButton(repeatMode: RepeatMode, onClick: () -> Unit) {
-    val description = stringResource(
+    val description = stringResource(R.string.player_repeat)
+    val modeDescription = stringResource(
         when (repeatMode) {
             RepeatMode.Off -> R.string.player_repeat_off
             RepeatMode.All -> R.string.player_repeat_all
@@ -150,7 +160,10 @@ private fun RepeatButton(repeatMode: RepeatMode, onClick: () -> Unit) {
         onClick = onClick,
         modifier = Modifier
             .size(48.dp)
-            .semantics { contentDescription = description },
+            .semantics {
+                contentDescription = description
+                stateDescription = modeDescription
+            },
     ) {
         Box {
             Icon(
@@ -160,11 +173,13 @@ private fun RepeatButton(repeatMode: RepeatMode, onClick: () -> Unit) {
             )
             if (repeatMode == RepeatMode.One) {
                 // A badge on the top-end of the icon to show the current song is being repeated.
+                // Hidden from screen readers, since the button's mode already says it.
                 Text(
                     text = "1",
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .offset(x = 3.dp, y = (-4).dp),
+                        .offset(x = 3.dp, y = (-4).dp)
+                        .clearAndSetSemantics {},
                     color = color,
                     style = MusicPlayerTheme.typography
                         .display16

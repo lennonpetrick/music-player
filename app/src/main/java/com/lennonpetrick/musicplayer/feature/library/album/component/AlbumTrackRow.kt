@@ -11,9 +11,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.lennonpetrick.musicplayer.R
 import com.lennonpetrick.musicplayer.core.design.component.ArtworkImage
 import com.lennonpetrick.musicplayer.core.design.theme.MusicPlayerTheme
 import com.lennonpetrick.musicplayer.feature.library.component.previewSong
@@ -29,7 +31,10 @@ internal fun AlbumTrackRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .clickable(
+                onClickLabel = stringResource(R.string.library_play),
+                onClick = onClick,
+            )
             .padding(horizontal = 20.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,

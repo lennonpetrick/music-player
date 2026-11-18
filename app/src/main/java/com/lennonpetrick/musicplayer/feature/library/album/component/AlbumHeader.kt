@@ -10,6 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -45,6 +47,7 @@ internal fun AlbumHeader(
         ) {
             Text(
                 text = title,
+                modifier = Modifier.semantics { heading() },
                 style = MusicPlayerTheme.typography.display20,
                 textAlign = TextAlign.Center,
                 maxLines = 2,

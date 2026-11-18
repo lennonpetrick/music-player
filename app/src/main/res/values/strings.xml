@@ -7,6 +7,7 @@
     <!-- feature.library -->
     <string name="library_more_options">More options for %1$s</string>
     <string name="library_view_album">View album</string>
+    <string name="library_play">Play</string>
     <string name="library_retry">Retry</string>
     <string name="library_home_title">Songs</string>
     <string name="library_search">Search</string>
@@ -27,13 +28,16 @@
     <string name="player_more_options">More options</string>
     <string name="player_view_album">View album</string>
     <string name="player_play">Play</string>
+    <string name="player_buffering">Loading</string>
     <string name="player_pause">Pause</string>
     <string name="player_previous">Previous</string>
     <string name="player_next">Next</string>
-    <string name="player_repeat_off">Repeat off</string>
-    <string name="player_repeat_all">Repeat all</string>
-    <string name="player_repeat_one">Repeat one</string>
+    <string name="player_repeat">Repeat</string>
+    <string name="player_repeat_off">Off</string>
+    <string name="player_repeat_all">All</string>
+    <string name="player_repeat_one">Current song</string>
     <string name="player_seek">Playback position</string>
+    <string name="player_seek_state">%1$s of %2$s</string>
     <string name="player_nothing_playing">Nothing is playing.\nPick a song to start listening.</string>
     <string name="player_error_offline">You\'re offline and this preview isn\'t saved</string>
     <string name="player_error">Couldn\'t play this song</string>

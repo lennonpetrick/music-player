@@ -32,12 +32,14 @@ internal fun SongRow(
     onMoreClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // The more button keeps a 48dp touch target, so the end padding and the spacing are
+    // reduced by its extra size to keep the design's gaps.
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 24.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .clickable(onClickLabel = stringResource(R.string.library_play), onClick = onClick)
+            .padding(start = 24.dp, end = 18.dp, top = 8.dp, bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
@@ -62,7 +64,7 @@ internal fun SongRow(
                 )
             }
         }
-        IconButton(onClick = onMoreClick, modifier = Modifier.size(36.dp)) {
+        IconButton(onClick = onMoreClick) {
             Icon(
                 painter = painterResource(MusicPlayerIcons.More),
                 contentDescription = stringResource(R.string.library_more_options, song.title),

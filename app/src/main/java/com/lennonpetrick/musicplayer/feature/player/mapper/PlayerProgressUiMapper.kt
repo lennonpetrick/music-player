@@ -15,6 +15,7 @@ internal class PlayerProgressUiMapper @Inject constructor() {
                 fraction = 0f,
                 elapsed = format(Duration.ZERO),
                 remaining = formatRemaining(Duration.ZERO),
+                duration = format(Duration.ZERO),
                 canSeek = false,
             )
         }
@@ -25,6 +26,7 @@ internal class PlayerProgressUiMapper @Inject constructor() {
             fraction = (position / duration).toFloat(),
             elapsed = format(position),
             remaining = formatRemaining(duration - position),
+            duration = format(duration),
             canSeek = true,
         )
     }

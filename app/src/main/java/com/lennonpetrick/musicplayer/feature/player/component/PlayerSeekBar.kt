@@ -19,8 +19,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.lennonpetrick.musicplayer.R
@@ -30,6 +32,8 @@ import com.lennonpetrick.musicplayer.feature.player.model.PlayerProgressUi
 /**
  * The seek bar with the elapsed and remaining times under it.
  * [progress] is read only here, so its frequent changes don't recompose the rest of the screen.
+ * Screen readers read the position as time, e.g. "0:09 of 0:30", so the times under it are
+ * hidden from them to avoid reading the position twice.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -41,6 +45,7 @@ internal fun PlayerSeekBar(
 ) {
     val current = progress()
     val seekDescription = stringResource(R.string.player_seek)
+    val seekState = stringResource(R.string.player_seek_state, current.elapsed, current.duration)
 
     Column(modifier = modifier.fillMaxWidth()) {
         Slider(
@@ -48,7 +53,10 @@ internal fun PlayerSeekBar(
             onValueChange = onSeek,
             modifier = Modifier
                 .fillMaxWidth()
-                .semantics { contentDescription = seekDescription },
+                .semantics {
+                    contentDescription = seekDescription
+                    stateDescription = seekState
+                },
             enabled = current.canSeek,
             onValueChangeFinished = onSeekFinished,
             thumb = { Thumb() },
@@ -57,7 +65,8 @@ internal fun PlayerSeekBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 12.dp, end = 12.dp),
+                .padding(start = 12.dp, end = 12.dp)
+                .clearAndSetSemantics {},
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Time(text = current.elapsed)
@@ -113,6 +122,7 @@ private fun PlayerSeekBarPreview() {
                     fraction = 0.3f,
                     elapsed = "0:09",
                     remaining = "-0:21",
+                    duration = "0:30",
                     canSeek = true,
                 )
             },

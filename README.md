@@ -174,6 +174,22 @@ Colors, typography and spacing are defined as design tokens in MusicPlayerTheme,
 
 The Figma design uses Articulat CF. Figtree was chosen as a free alternative with similar proportions, avoiding the need for a separate app font license.
 
+## Accessibility
+
+### Screen reader support
+
+The seek bar announces the position as time, such as "0:09 of 0:30", instead of a percentage. The time labels below it are hidden from screen readers to avoid repeating the same information.
+
+Buttons that switch between modes keep a fixed label and announce their current state separately. For example, the repeat button reads "Repeat, off". The play button follows the same approach while buffering, reading "Play, loading".
+
+Screen titles, song titles and album titles are marked as headings, allowing screen reader users to navigate between sections. Song rows announce "double-tap to play" instead of the generic "activate", and full-screen messages are announced when they replace the content.
+
+### Touch targets and font scaling
+
+Buttons have a minimum 48dp touch target, even when the visible design is smaller, such as the More button in song rows. The surrounding spacing is adjusted to accommodate the larger target without changing the overall layout.
+
+Headers use a minimum height rather than a fixed one, allowing them to grow with larger system font sizes instead of clipping their titles.
+
 ## Testing
 
 Database behavior is mostly in SQL (ordering, duplicate handling, cache limits and cleanup), so it's tested with instrumented tests against a real in-memory Room database: unit tests with mocked DAOs wouldn't execute any of it. These tests use camelCase names instead of the backtick sentences used in unit tests, because they're compiled for the app's minSdk (26), and Android only allows spaces in method names from API 30. 

@@ -30,6 +30,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -211,6 +215,7 @@ private fun SongInfo(song: PlayerSongUi, modifier: Modifier = Modifier) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
             text = song.title,
+            modifier = Modifier.semantics { heading() },
             style = MusicPlayerTheme.typography.display32,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
@@ -235,6 +240,8 @@ private fun NothingPlaying() {
     ) {
         Text(
             text = stringResource(R.string.player_nothing_playing),
+            // Read out when it replaces the player.
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             style = MusicPlayerTheme.typography.text14,
             color = MusicPlayerTheme.colors.text01,
             textAlign = TextAlign.Center,
@@ -252,6 +259,7 @@ private fun PlayerContentPreview(uiState: PlayerUiState) {
                     fraction = 0.3f,
                     elapsed = "0:09",
                     remaining = "-0:21",
+                    duration = "0:30",
                     canSeek = true,
                 )
             },
