@@ -209,3 +209,31 @@ The trade-off is that the integration between screens, ViewModels and navigation
 ### Accessibility checks
 
 UI tests also run Google's Accessibility Test Framework on every interaction, catching issues such as missing labels and undersized touch targets without requiring individual assertions for each one.
+
+## How to run
+
+### Requirements
+
+- Android Studio with support for Android Gradle Plugin 9.2
+- JDK 17 or newer (the JDK bundled with Android Studio works)
+- Android SDK platform 37
+- A device or emulator running Android 8.0 (API 26) or newer
+
+No API key is needed, since the iTunes Search API is public.
+
+### Run the app
+
+Open the project in Android Studio and run the `app` configuration, or install it from the command line:
+
+```
+./gradlew installDebug
+```
+
+### Run the tests
+
+```
+./gradlew testDebugUnitTest          # Unit tests
+./gradlew connectedDebugAndroidTest  # Database and UI tests, on a connected device or emulator
+```
+
+When the instrumented tests finish, Gradle uninstalls the app from the device, which also clears its cached songs.
