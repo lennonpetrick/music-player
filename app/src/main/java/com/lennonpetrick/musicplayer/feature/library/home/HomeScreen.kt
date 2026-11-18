@@ -12,10 +12,8 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.input.TextFieldState
@@ -24,12 +22,9 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Snackbar
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
@@ -44,7 +39,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -56,7 +50,10 @@ import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import com.lennonpetrick.musicplayer.R
+import com.lennonpetrick.musicplayer.core.design.component.MessageSnackbarHost
 import com.lennonpetrick.musicplayer.core.design.theme.MusicPlayerTheme
+import com.lennonpetrick.musicplayer.feature.library.component.Message
+import com.lennonpetrick.musicplayer.feature.library.component.RetryButton
 import com.lennonpetrick.musicplayer.feature.library.component.SongOptionsSheet
 import com.lennonpetrick.musicplayer.feature.library.component.SongRow
 import com.lennonpetrick.musicplayer.feature.library.component.previewSong
@@ -130,19 +127,7 @@ private fun HomeContent(
         containerColor = MusicPlayerTheme.colors.background00,
         contentColor = MusicPlayerTheme.colors.text03,
         contentWindowInsets = WindowInsets(0),
-        snackbarHost = {
-            SnackbarHost(
-                hostState = snackbarHostState,
-                modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars),
-            ) {
-                Snackbar(
-                    snackbarData = it,
-                    containerColor = MusicPlayerTheme.colors.white,
-                    contentColor = MusicPlayerTheme.colors.black,
-                    actionColor = MusicPlayerTheme.colors.black,
-                )
-            }
-        },
+        snackbarHost = { MessageSnackbarHost(hostState = snackbarHostState) },
     ) { padding ->
         Column(
             modifier = Modifier
@@ -340,37 +325,6 @@ private fun SearchResultsFooter(footer: SearchFooter, onRetry: () -> Unit) {
             )
             RetryButton(onClick = onRetry)
         }
-    }
-}
-
-/** A centered message for empty and error states, the design has none of its own. */
-@Composable
-private fun Message(text: String, onRetry: (() -> Unit)? = null) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 40.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            text = text,
-            style = MusicPlayerTheme.typography.text14,
-            color = MusicPlayerTheme.colors.text01,
-            textAlign = TextAlign.Center,
-        )
-        onRetry?.let { RetryButton(onClick = it) }
-    }
-}
-
-@Composable
-private fun RetryButton(onClick: () -> Unit) {
-    TextButton(onClick = onClick) {
-        Text(
-            text = stringResource(R.string.library_retry),
-            style = MusicPlayerTheme.typography.display16,
-            color = MusicPlayerTheme.colors.text03,
-        )
     }
 }
 

@@ -18,8 +18,8 @@ internal class AlbumRepositoryImpl @Inject constructor(
     private val albumMapper: AlbumMapper,
 ) : AlbumRepository {
 
-    override fun observeAlbum(albumId: Long): Flow<Album> =
-        localDataSource.observeAlbum(albumId).map(albumMapper::toDomain)
+    override fun observeAlbum(albumId: Long): Flow<Album?> =
+        localDataSource.observeAlbum(albumId).map { album -> album?.let(albumMapper::toDomain) }
 
     override suspend fun refreshAlbum(albumId: Long): Result<Unit> =
         remoteDataSource.lookupAlbum(albumId).fold(

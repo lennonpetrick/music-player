@@ -42,7 +42,7 @@ internal class RoomMusicLocalDataSource @Inject constructor(
         )
     }
 
-    override fun observeAlbum(albumId: Long): Flow<AlbumWithTracks> =
+    override fun observeAlbum(albumId: Long): Flow<AlbumWithTracks?> =
         albumDao.observeAlbum(albumId)
 
     override suspend fun saveAlbum(album: AlbumEntity, tracks: List<SongEntity>) {

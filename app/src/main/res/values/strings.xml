@@ -17,4 +17,8 @@
     <string name="library_search_offline_notice">You\'re offline, showing saved results</string>
     <string name="library_search_error_notice">Couldn\'t update the results</string>
     <string name="library_search_load_more_error">Couldn\'t load more songs</string>
+    <string name="library_album_offline">You\'re offline. Connect to the internet to see this album.</string>
+    <string name="library_album_error">Something went wrong while loading this album.</string>
+    <string name="library_album_offline_notice">You\'re offline, showing the saved album</string>
+    <string name="library_album_error_notice">Couldn\'t update the album</string>
 </resources>

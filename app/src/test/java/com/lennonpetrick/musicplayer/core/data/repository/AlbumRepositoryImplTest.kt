@@ -22,6 +22,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 
 internal class AlbumRepositoryImplTest {
 
@@ -41,6 +42,16 @@ internal class AlbumRepositoryImplTest {
 
         sut.observeAlbum(10L).test {
             assertEquals(expected = expected, actual = awaitItem())
+            awaitComplete()
+        }
+    }
+
+    @Test
+    fun `When the album isn't cached then it emits null`() = runTest {
+        every { localDataSource.observeAlbum(10L) } returns flowOf(null)
+
+        sut.observeAlbum(10L).test {
+            assertNull(awaitItem())
             awaitComplete()
         }
     }

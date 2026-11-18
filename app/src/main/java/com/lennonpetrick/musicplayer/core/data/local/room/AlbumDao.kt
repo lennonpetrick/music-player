@@ -8,14 +8,14 @@ import com.lennonpetrick.musicplayer.core.data.local.model.AlbumEntity
 import com.lennonpetrick.musicplayer.core.data.local.model.AlbumWithTracks
 import com.lennonpetrick.musicplayer.core.data.local.model.SongEntity
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.flow.map
 
 @Dao
 internal abstract class AlbumDao : BaseSongDao() {
 
-    /** The album with its tracks in album order. Emits nothing while the album isn't cached. */
-    fun observeAlbum(albumId: Long): Flow<AlbumWithTracks> =
-        observeAlbumTracks(albumId).mapNotNull { albumTracks ->
+    /** The album with its tracks in album order, or null while the album isn't cached. */
+    fun observeAlbum(albumId: Long): Flow<AlbumWithTracks?> =
+        observeAlbumTracks(albumId).map { albumTracks ->
             albumTracks.entries.firstOrNull()?.let { (album, tracks) -> AlbumWithTracks(album, tracks) }
         }
 

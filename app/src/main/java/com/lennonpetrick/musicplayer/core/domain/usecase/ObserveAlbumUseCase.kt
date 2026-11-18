@@ -9,5 +9,6 @@ internal class ObserveAlbumUseCase @Inject constructor(
     private val albumRepository: AlbumRepository,
 ) {
 
-    fun observe(albumId: Long): Flow<Album> = albumRepository.observeAlbum(albumId)
+    /** The cached album, or null while it isn't cached. */
+    fun observe(albumId: Long): Flow<Album?> = albumRepository.observeAlbum(albumId)
 }

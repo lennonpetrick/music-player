@@ -49,7 +49,7 @@ Most use cases currently delegate to a repository. They keep ViewModels dependen
 
 Cached data is exposed through a `Flow` backed by Room, with a separate suspend function to trigger network refreshes. The database is the **single source of truth**: the UI observes local data, and network responses update the database.
 
-This keeps cached content available offline and separates refresh failures from data observation. A failed refresh returns a Result, while existing data remains available. For albums, the flow emits only after the album is cached, avoiding nullable values just to represent missing data.
+This keeps cached content available offline and separates refresh failures from data observation. A failed refresh returns a Result, while existing data remains available. For albums, the flow emits `null` while the album isn't cached. This lets the screen tell "not cached" apart from "not read yet", so it never flashes an error before the cached album arrives.
 
 ## Data layer
 
@@ -123,6 +123,20 @@ Selecting a song starts playback and opens the Player.
 Cached results remain visible when a refresh fails. The UI shows a snackbar for refresh errors, with an offline message or a Retry action depending on the error. If no cached results are available, it shows a full-screen error with a Retry action. Errors loading the next page appear as a retry row at the end of the list.
 
 A small mapper translates Paging load states into these UI states, keeping the logic out of composables and making it easier to unit test. Since the design doesn't include these states, they're built using the existing design tokens.
+
+## Album
+
+### Offline-first album
+
+The screen displays the cached album immediately and refreshes it from the network when opened. If the refresh fails, a full-screen error is shown only when no cached album is available. Otherwise, the cached album stays visible and a snackbar explains why it couldn't be updated.
+
+The refresh notice is stored in the screen state rather than sent as a one-off event. This handles failures that happen before the cached album is loaded. The screen clears the notice after displaying it.
+
+The album ID is passed from the route to the ViewModel through Hilt assisted injection, rather than being stored as a string in `SavedStateHandle`.
+
+### Playing from an album
+
+Selecting a track queues the entire album starting from that track, so playback continues through the album. On Home, selecting a song plays only that song, since search results and recently played songs don't form a meaningful queue.
 
 ## Navigation
 

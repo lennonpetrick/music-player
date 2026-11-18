@@ -20,8 +20,8 @@ internal interface MusicLocalDataSource {
     /** Adds a page after the cached results of [query], skipping songs already in them. */
     suspend fun appendSearchResults(query: String, songs: List<SongEntity>, nextOffset: Int?)
 
-    /** Emits the album whenever it changes. Emits nothing while the album isn't cached. */
-    fun observeAlbum(albumId: Long): Flow<AlbumWithTracks>
+    /** Emits the album whenever it changes, or null while the album isn't cached. */
+    fun observeAlbum(albumId: Long): Flow<AlbumWithTracks?>
 
     suspend fun saveAlbum(album: AlbumEntity, tracks: List<SongEntity>)
 

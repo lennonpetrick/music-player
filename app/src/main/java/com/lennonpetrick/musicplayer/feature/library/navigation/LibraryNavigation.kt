@@ -2,7 +2,7 @@ package com.lennonpetrick.musicplayer.feature.library.navigation
 
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
-import com.lennonpetrick.musicplayer.feature.library.album.AlbumPlaceholder
+import com.lennonpetrick.musicplayer.feature.library.album.AlbumScreen
 import com.lennonpetrick.musicplayer.feature.library.home.HomeScreen
 import kotlinx.serialization.Serializable
 
@@ -22,6 +22,6 @@ internal fun EntryProviderScope<NavKey>.libraryEntries(
         HomeScreen(onOpenPlayer = onOpenPlayer, onOpenAlbum = onOpenAlbum)
     }
     entry<AlbumRoute> { route ->
-        AlbumPlaceholder(albumId = route.albumId, onOpenPlayer = onOpenPlayer, onBack = onBack)
+        AlbumScreen(albumId = route.albumId, onOpenPlayer = onOpenPlayer, onBack = onBack)
     }
 }

@@ -13,4 +13,5 @@ internal object MusicPlayerIcons {
     val SkipNext = R.drawable.ic_skip_next
     val Repeat = R.drawable.ic_repeat
     val ViewAlbum = R.drawable.ic_view_album
+    val MusicList = R.drawable.ic_music_list
 }
