@@ -30,6 +30,9 @@ internal class SongRepositoryImpl @Inject constructor(
         ).flow.map { pagingData -> pagingData.map(songMapper::toDomain) }
     }
 
+    override fun observeSong(songId: Long): Flow<Song?> =
+        localDataSource.observeSong(songId).map { song -> song?.let(songMapper::toDomain) }
+
     private companion object {
         const val PAGE_SIZE = 20
     }

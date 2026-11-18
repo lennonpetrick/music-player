@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 @Dao
-internal abstract class AlbumDao : BaseSongDao() {
+internal abstract class AlbumDao : SongDao() {
 
     /** The album with its tracks in album order, or null while the album isn't cached. */
     fun observeAlbum(albumId: Long): Flow<AlbumWithTracks?> =

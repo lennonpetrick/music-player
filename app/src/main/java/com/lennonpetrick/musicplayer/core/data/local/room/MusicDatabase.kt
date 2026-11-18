@@ -25,6 +25,8 @@ internal abstract class MusicDatabase : RoomDatabase() {
 
     abstract fun searchDao(): SearchDao
 
+    abstract fun songDao(): SongDao
+
     abstract fun albumDao(): AlbumDao
 
     abstract fun recentlyPlayedDao(): RecentlyPlayedDao

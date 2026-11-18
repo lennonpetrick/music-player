@@ -13,7 +13,7 @@ import com.lennonpetrick.musicplayer.core.data.local.model.SongEntity
 import java.time.Instant
 
 @Dao
-internal abstract class SearchDao : BaseSongDao() {
+internal abstract class SearchDao : SongDao() {
 
     @Query(
         """

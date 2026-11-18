@@ -20,10 +20,12 @@ internal class RoomMusicLocalDataSourceTest {
 
     private val now = Instant.parse("2026-11-16T10:00:00Z")
     private val searchDao = mockk<SearchDao>()
+    private val songDao = mockk<SongDao>()
     private val albumDao = mockk<AlbumDao>()
     private val recentlyPlayedDao = mockk<RecentlyPlayedDao>()
     private val sut = RoomMusicLocalDataSource(
         searchDao = searchDao,
+        songDao = songDao,
         albumDao = albumDao,
         recentlyPlayedDao = recentlyPlayedDao,
         clock = Clock.fixed(now, ZoneOffset.UTC),

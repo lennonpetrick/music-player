@@ -1,14 +1,17 @@
 package com.lennonpetrick.musicplayer.core.data.local.room
 
+import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Upsert
 import com.lennonpetrick.musicplayer.core.data.local.model.SongEntity
+import kotlinx.coroutines.flow.Flow
 
-/**
- * Song operations shared by the DAOs that save songs, so each of them can write songs
- * within its own transactions.
- */
-internal abstract class BaseSongDao {
+@Dao
+internal abstract class SongDao {
+
+    /** Emits the song whenever it changes, or null while it isn't cached. */
+    @Query("SELECT * FROM songs WHERE id = :songId")
+    abstract fun observeSong(songId: Long): Flow<SongEntity?>
 
     /** Insert or update songs. */
     @Upsert

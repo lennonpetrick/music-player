@@ -21,4 +21,21 @@
     <string name="library_album_error">Something went wrong while loading this album.</string>
     <string name="library_album_offline_notice">You\'re offline, showing the saved album</string>
     <string name="library_album_error_notice">Couldn\'t update the album</string>
+
+    <!-- feature.player -->
+    <string name="player_title">Now playing</string>
+    <string name="player_more_options">More options</string>
+    <string name="player_view_album">View album</string>
+    <string name="player_play">Play</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_previous">Previous</string>
+    <string name="player_next">Next</string>
+    <string name="player_repeat_off">Repeat off</string>
+    <string name="player_repeat_all">Repeat all</string>
+    <string name="player_repeat_one">Repeat one</string>
+    <string name="player_seek">Playback position</string>
+    <string name="player_nothing_playing">Nothing is playing.\nPick a song to start listening.</string>
+    <string name="player_error_offline">You\'re offline and this preview isn\'t saved</string>
+    <string name="player_error">Couldn\'t play this song</string>
+    <string name="player_retry">Retry</string>
 </resources>

@@ -6,6 +6,7 @@ import com.lennonpetrick.musicplayer.core.data.local.room.AlbumDao
 import com.lennonpetrick.musicplayer.core.data.local.room.MusicDatabase
 import com.lennonpetrick.musicplayer.core.data.local.room.RecentlyPlayedDao
 import com.lennonpetrick.musicplayer.core.data.local.room.SearchDao
+import com.lennonpetrick.musicplayer.core.data.local.room.SongDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -25,6 +26,9 @@ internal object DatabaseModule {
 
     @Provides
     fun provideSearchDao(database: MusicDatabase): SearchDao = database.searchDao()
+
+    @Provides
+    fun provideSongDao(database: MusicDatabase): SongDao = database.songDao()
 
     @Provides
     fun provideAlbumDao(database: MusicDatabase): AlbumDao = database.albumDao()

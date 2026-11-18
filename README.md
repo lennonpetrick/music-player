@@ -69,7 +69,7 @@ The iTunes API **ignores the `offset` parameter** and always returns results fro
 
 Each song is stored once and referenced by search results, albums and recently played. Songs are saved with an upsert that updates existing rows in place, so refreshing a search never removes a song from recently played or from a cached album. The cache is bounded: only the 20 most recently used searches and the 30 most recently played songs are kept, and songs no longer referenced by any of them are deleted.
 
-DAOs are split by feature (search, album, recently played). The ones that save songs inherit the song operations from a shared base DAO, so each keeps its writes in a single transaction without the data source coordinating transactions across DAOs.
+DAOs are split by feature (search, album, recently played). The ones that save songs extend the song DAO to reuse its song operations, so each keeps its writes in a single transaction without the data source coordinating transactions across DAOs.
 
 ### Search pagination
 
@@ -137,6 +137,24 @@ The album ID is passed from the route to the ViewModel through Hilt assisted inj
 ### Playing from an album
 
 Selecting a track queues the entire album starting from that track, so playback continues through the album. On Home, selecting a song plays only that song, since search results and recently played songs don't form a meaningful queue.
+
+## Player
+
+### Current song
+
+Playback exposes only the current song ID. The screen uses it to look up the song in the database, which also provides the album for the "View album" action. The song is already cached because playback starts from search results, an album, or recently played songs.
+
+### Progress and seeking
+
+Playback progress is exposed separately from the screen state and collected only by the seek bar. This prevents frequent position updates from recomposing the entire screen.
+
+While dragging, the displayed time follows the seek bar position, but playback seeks only when the user releases it. This avoids sending a seek request for every movement and prevents playback updates from pulling the handle away from the user's finger.
+
+### Playback errors and empty state
+
+Playback errors are sent as one-off snackbar events with a Retry action. An error could be missed if it occurs before the screen starts listening, but this is unlikely because a song that starts playing is either online or cached.
+
+If Android restores the Player screen after process death without restoring a playback queue, the screen shows a "Nothing is playing" message instead of an empty player.
 
 ## Navigation
 

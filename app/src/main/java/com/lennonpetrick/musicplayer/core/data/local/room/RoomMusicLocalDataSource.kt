@@ -12,6 +12,7 @@ import javax.inject.Inject
 
 internal class RoomMusicLocalDataSource @Inject constructor(
     private val searchDao: SearchDao,
+    private val songDao: SongDao,
     private val albumDao: AlbumDao,
     private val recentlyPlayedDao: RecentlyPlayedDao,
     private val clock: Clock,
@@ -41,6 +42,9 @@ internal class RoomMusicLocalDataSource @Inject constructor(
             updatedAt = clock.instant(),
         )
     }
+
+    override fun observeSong(songId: Long): Flow<SongEntity?> =
+        songDao.observeSong(songId)
 
     override fun observeAlbum(albumId: Long): Flow<AlbumWithTracks?> =
         albumDao.observeAlbum(albumId)
