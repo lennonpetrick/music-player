@@ -8,7 +8,6 @@ import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDe
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
-import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.lennonpetrick.musicplayer.app.splash.SplashRoute
@@ -21,12 +20,10 @@ import com.lennonpetrick.musicplayer.feature.player.navigation.playerEntries
 
 /**
  * This compose represents the navigation display for the app.
- * It owns the back stack and connects all the screens to each other.
+ * It connects all the screens to each other through the given [backStack].
  */
 @Composable
-internal fun MusicPlayerNavDisplay() {
-    val backStack = rememberNavBackStack(SplashRoute)
-
+internal fun MusicPlayerNavDisplay(backStack: NavBackStack<NavKey>) {
     NavDisplay(
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },

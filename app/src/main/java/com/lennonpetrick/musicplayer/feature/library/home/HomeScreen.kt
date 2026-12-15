@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -38,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -65,6 +67,7 @@ import com.lennonpetrick.musicplayer.feature.library.home.model.SearchFooter
 import com.lennonpetrick.musicplayer.feature.library.home.model.SearchNotice
 import com.lennonpetrick.musicplayer.feature.library.home.model.SearchState
 import com.lennonpetrick.musicplayer.feature.library.model.SongUi
+import com.lennonpetrick.musicplayer.feature.player.miniplayer.LocalMiniPlayerHeight
 import kotlinx.coroutines.flow.flowOf
 
 @Composable
@@ -111,6 +114,7 @@ internal fun HomeContent(
     val snackbarHostState = remember { SnackbarHostState() }
     val focusRequester = remember { FocusRequester() }
     var optionsSong by remember { mutableStateOf<SongUi?>(null) }
+    val miniPlayerHeight = LocalMiniPlayerHeight.current
     // Search keeps the focus while it's open, also when coming back to Home from another screen.
     LaunchedEffect(uiState.isSearchOpen) {
         if (uiState.isSearchOpen) focusRequester.requestFocus()
@@ -120,7 +124,15 @@ internal fun HomeContent(
         containerColor = MusicPlayerTheme.colors.background00,
         contentColor = MusicPlayerTheme.colors.text03,
         contentWindowInsets = WindowInsets(0),
-        snackbarHost = { MessageSnackbarHost(hostState = snackbarHostState) },
+        snackbarHost = {
+            MessageSnackbarHost(
+                hostState = snackbarHostState,
+                // Above the mini player, which already keeps clear of the navigation bar.
+                modifier = Modifier
+                    .padding(bottom = miniPlayerHeight)
+                    .consumeWindowInsets(PaddingValues(bottom = miniPlayerHeight)),
+            )
+        },
     ) { padding ->
         Column(
             modifier = Modifier
@@ -146,18 +158,21 @@ internal fun HomeContent(
             ) { showsSearchResults ->
                 val onSongClick = { song: SongUi -> onAction(HomeUiAction.SongClicked(song)) }
                 val onMoreClick = { song: SongUi -> optionsSong = song }
+                val listPadding = listPadding(bottom = miniPlayerHeight)
                 if (showsSearchResults) {
                     SearchResults(
                         results = searchResults,
                         snackbarHostState = snackbarHostState,
                         onSongClick = onSongClick,
                         onMoreClick = onMoreClick,
+                        listPadding = listPadding,
                     )
                 } else {
                     RecentlyPlayed(
                         state = uiState.recentlyPlayed,
                         onSongClick = onSongClick,
                         onMoreClick = onMoreClick,
+                        listPadding = listPadding,
                     )
                 }
             }
@@ -181,13 +196,14 @@ private fun RecentlyPlayed(
     state: RecentlyPlayedUiState,
     onSongClick: (SongUi) -> Unit,
     onMoreClick: (SongUi) -> Unit,
+    listPadding: PaddingValues,
 ) {
     when (state) {
         RecentlyPlayedUiState.Loading -> Unit
         is RecentlyPlayedUiState.Loaded -> if (state.songs.isEmpty()) {
             Message(text = stringResource(R.string.library_recently_played_empty))
         } else {
-            LazyColumn(contentPadding = ListPadding, modifier = Modifier.fillMaxSize()) {
+            LazyColumn(contentPadding = listPadding, modifier = Modifier.fillMaxSize()) {
                 items(items = state.songs, key = { song -> song.id }) { song ->
                     SongRow(
                         song = song,
@@ -207,6 +223,7 @@ private fun SearchResults(
     snackbarHostState: SnackbarHostState,
     onSongClick: (SongUi) -> Unit,
     onMoreClick: (SongUi) -> Unit,
+    listPadding: PaddingValues,
 ) {
     val refresh = results.loadState.refresh
     val searchState = SearchStateMapper.map(
@@ -270,7 +287,7 @@ private fun SearchResults(
                     )
                 },
             ) {
-                LazyColumn(contentPadding = ListPadding, modifier = Modifier.fillMaxSize()) {
+                LazyColumn(contentPadding = listPadding, modifier = Modifier.fillMaxSize()) {
                     items(
                         count = results.itemCount,
                         key = results.itemKey { song -> song.id },
@@ -321,7 +338,8 @@ private fun SearchResultsFooter(footer: SearchFooter, onRetry: () -> Unit) {
     }
 }
 
-private val ListPadding = PaddingValues(top = 8.dp, bottom = 8.dp)
+/** The lists' padding, with [bottom] added to the mini player's height so their end isn't covered. */
+private fun listPadding(bottom: Dp) = PaddingValues(top = 8.dp, bottom = 8.dp + bottom)
 
 private val PreviewSongs = listOf(
     previewSong(id = 1L, title = "Purple Rain", artistName = "Prince"),

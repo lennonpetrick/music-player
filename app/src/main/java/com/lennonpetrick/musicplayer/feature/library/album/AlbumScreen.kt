@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
@@ -51,6 +52,7 @@ import com.lennonpetrick.musicplayer.feature.library.album.model.AlbumUiEvent
 import com.lennonpetrick.musicplayer.feature.library.album.model.AlbumUiState
 import com.lennonpetrick.musicplayer.feature.library.component.Message
 import com.lennonpetrick.musicplayer.feature.library.component.previewSong
+import com.lennonpetrick.musicplayer.feature.player.miniplayer.LocalMiniPlayerHeight
 
 @Composable
 internal fun AlbumScreen(
@@ -86,6 +88,7 @@ internal fun AlbumContent(
     val offlineNotice = stringResource(R.string.library_album_offline_notice)
     val refreshFailedNotice = stringResource(R.string.library_album_error_notice)
     val retryLabel = stringResource(R.string.library_retry)
+    val miniPlayerHeight = LocalMiniPlayerHeight.current
 
     LaunchedEffect(notice) {
         val result = when (notice) {
@@ -106,7 +109,15 @@ internal fun AlbumContent(
         containerColor = MusicPlayerTheme.colors.background00,
         contentColor = MusicPlayerTheme.colors.text03,
         contentWindowInsets = WindowInsets(0),
-        snackbarHost = { MessageSnackbarHost(hostState = snackbarHostState) },
+        snackbarHost = {
+            MessageSnackbarHost(
+                hostState = snackbarHostState,
+                // Above the mini player, which already keeps clear of the navigation bar.
+                modifier = Modifier
+                    .padding(bottom = miniPlayerHeight)
+                    .consumeWindowInsets(PaddingValues(bottom = miniPlayerHeight)),
+            )
+        },
     ) { padding ->
         Column(
             modifier = Modifier
@@ -156,6 +167,8 @@ private fun AlbumTracks(
     val navigationBarPadding = WindowInsets.navigationBars
         .asPaddingValues()
         .calculateBottomPadding()
+    // The mini player's height already includes the navigation bar.
+    val bottomPadding = maxOf(navigationBarPadding, LocalMiniPlayerHeight.current)
 
     PullToRefreshBox(
         isRefreshing = isRefreshing,
@@ -177,7 +190,7 @@ private fun AlbumTracks(
                 .fillMaxSize()
                 .fadingTopEdge(listState = listState, fadeHeight = 32.dp),
             state = listState,
-            contentPadding = PaddingValues(top = 8.dp, bottom = 8.dp + navigationBarPadding),
+            contentPadding = PaddingValues(top = 8.dp, bottom = 8.dp + bottomPadding),
         ) {
             item(key = "header") {
                 AlbumHeader(

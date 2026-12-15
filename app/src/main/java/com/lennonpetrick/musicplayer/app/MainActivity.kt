@@ -7,7 +7,6 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.lennonpetrick.musicplayer.app.navigation.MusicPlayerNavDisplay
 import com.lennonpetrick.musicplayer.core.design.theme.MusicPlayerTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -24,7 +23,7 @@ internal class MainActivity : ComponentActivity() {
         )
         setContent {
             MusicPlayerTheme {
-                MusicPlayerNavDisplay()
+                MusicPlayerRoot()
             }
         }
     }
