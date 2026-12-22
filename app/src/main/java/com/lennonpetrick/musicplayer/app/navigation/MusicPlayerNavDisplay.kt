@@ -10,7 +10,6 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import androidx.navigation3.ui.NavDisplay.popTransitionSpec
 import androidx.navigation3.ui.defaultPopTransitionSpec
 import com.lennonpetrick.musicplayer.app.splash.SplashRoute
 import com.lennonpetrick.musicplayer.app.splash.SplashScreen
@@ -26,6 +25,8 @@ import com.lennonpetrick.musicplayer.feature.player.navigation.playerEntries
  */
 @Composable
 internal fun MusicPlayerNavDisplay(backStack: NavBackStack<NavKey>) {
+    val popTransitionSpec = defaultPopTransitionSpec<NavKey>()
+
     NavDisplay(
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },
@@ -33,6 +34,7 @@ internal fun MusicPlayerNavDisplay(backStack: NavBackStack<NavKey>) {
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator(),
         ),
+        predictivePopTransitionSpec = { popTransitionSpec() },
         entryProvider = entryProvider {
             entry<SplashRoute>(
                 metadata = NavDisplay.transitionSpec { fadeIn() togetherWith fadeOut() },
