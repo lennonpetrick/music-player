@@ -10,6 +10,8 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import androidx.navigation3.ui.NavDisplay.popTransitionSpec
+import androidx.navigation3.ui.defaultPopTransitionSpec
 import com.lennonpetrick.musicplayer.app.splash.SplashRoute
 import com.lennonpetrick.musicplayer.app.splash.SplashScreen
 import com.lennonpetrick.musicplayer.feature.library.navigation.AlbumRoute
@@ -46,7 +48,7 @@ internal fun MusicPlayerNavDisplay(backStack: NavBackStack<NavKey>) {
                 onBack = { backStack.removeLastOrNull() },
             )
             playerEntries(
-                onOpenAlbum = { albumId -> backStack.add(AlbumRoute(albumId)) },
+                onOpenAlbum = { albumId -> backStack.replacePlayerWith(AlbumRoute(albumId)) },
                 onBack = { backStack.removeLastOrNull() },
             )
         },
@@ -56,4 +58,10 @@ internal fun MusicPlayerNavDisplay(backStack: NavBackStack<NavKey>) {
 private fun NavBackStack<NavKey>.replaceAllWith(route: NavKey) {
     clear()
     add(route)
+}
+
+/** The player isn't kept under other screens: it can always be opened again from the mini player. */
+private fun NavBackStack<NavKey>.replacePlayerWith(route: NavKey) {
+    if (lastOrNull() is PlayerRoute) removeLastOrNull()
+    if (lastOrNull() != route) add(route)
 }
