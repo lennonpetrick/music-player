@@ -73,7 +73,7 @@ internal fun MiniPlayer(
 
 /** The mini player for a given state, apart from the ViewModel so it can be previewed and UI tested. */
 @Composable
-private fun MiniPlayerContent(
+internal fun MiniPlayerContent(
     uiState: MiniPlayerUiState,
     progress: () -> Float,
     onAction: (MiniPlayerUiAction) -> Unit,
